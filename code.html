@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ka"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wholesale Inventory - Select Supplier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#5d5e61",
+                    "surface": "#f9f9f9",
+                    "tertiary-fixed": "#d1ddfa",
+                    "on-tertiary-fixed-variant": "#4d5870",
+                    "on-primary-container": "#505254",
+                    "surface-container-low": "#f2f4f4",
+                    "inverse-on-surface": "#9c9d9d",
+                    "primary-dim": "#515255",
+                    "outline": "#757c7d",
+                    "tertiary": "#545f78",
+                    "on-tertiary": "#f9f8ff",
+                    "on-primary": "#f7f7fa",
+                    "error": "#9f403d",
+                    "inverse-surface": "#0c0f0f",
+                    "on-surface-variant": "#5a6061",
+                    "surface-container": "#ebeeef",
+                    "secondary": "#5d5f62",
+                    "error-container": "#fe8983",
+                    "on-primary-fixed": "#3e3f42",
+                    "on-tertiary-fixed": "#303c53",
+                    "on-error-container": "#752121",
+                    "secondary-fixed": "#e1e2e6",
+                    "primary-container": "#e2e2e5",
+                    "on-background": "#2d3435",
+                    "background": "#f9f9f9",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-dim": "#515356",
+                    "secondary-container": "#e1e2e6",
+                    "on-surface": "#2d3435",
+                    "on-tertiary-container": "#434e66",
+                    "on-secondary-fixed-variant": "#595c5f",
+                    "surface-container-highest": "#dde4e5",
+                    "primary-fixed-dim": "#d4d4d7",
+                    "outline-variant": "#adb3b4",
+                    "inverse-primary": "#f9f9fc",
+                    "surface-bright": "#f9f9f9",
+                    "surface-variant": "#dde4e5",
+                    "on-secondary-container": "#505255",
+                    "on-error": "#fff7f6",
+                    "secondary-fixed-dim": "#d3d4d7",
+                    "tertiary-container": "#d1ddfa",
+                    "primary-fixed": "#e2e2e5",
+                    "primary": "#5d5e61",
+                    "on-primary-fixed-variant": "#5a5c5e",
+                    "tertiary-fixed-dim": "#c3cfeb",
+                    "error-dim": "#4e0309",
+                    "on-secondary": "#f8f9fc",
+                    "on-secondary-fixed": "#3d4042",
+                    "tertiary-dim": "#48536b",
+                    "surface-dim": "#d4dbdd",
+                    "surface-container-high": "#e4e9ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "georgian": ["Noto Sans Georgian"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .georgian-text { font-family: 'Noto Sans Georgian', sans-serif; }
+        .modal-blur { backdrop-filter: blur(8px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- Background Content (Inventory Management - Blurred/Dimmed) -->
+<div class="fixed inset-0 z-0 overflow-hidden opacity-40 grayscale-[0.2] blur-[2px]">
+<!-- TopAppBar Placeholder -->
+<header class="sticky top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full">
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold text-2xl tracking-tight text-zinc-900">Wholesale</h1>
+<div class="w-10 h-10 rounded-full bg-zinc-200"></div>
+</header>
+<main class="p-6 space-y-6">
+<!-- Search & Filters -->
+<div class="flex gap-3">
+<div class="flex-1 h-12 bg-surface-container-low rounded-xl"></div>
+<div class="w-12 h-12 bg-surface-container-low rounded-xl"></div>
+</div>
+<!-- Inventory Grid (Asymmetric) -->
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2 aspect-[16/9] bg-surface-container-lowest rounded-xl p-4 flex flex-col justify-end">
+<div class="w-24 h-6 bg-surface-container-highest rounded-full mb-2"></div>
+<div class="w-48 h-8 bg-surface-container-highest rounded-lg"></div>
+</div>
+<div class="aspect-square bg-surface-container-lowest rounded-xl p-4">
+<div class="w-full h-full bg-surface-container-highest rounded-lg opacity-50"></div>
+</div>
+<div class="aspect-square bg-surface-container-lowest rounded-xl p-4">
+<div class="w-full h-full bg-surface-container-highest rounded-lg opacity-50"></div>
+</div>
+<div class="aspect-square bg-surface-container-lowest rounded-xl p-4">
+<div class="w-full h-full bg-surface-container-highest rounded-lg opacity-50"></div>
+</div>
+<div class="aspect-square bg-surface-container-lowest rounded-xl p-4">
+<div class="w-full h-full bg-surface-container-highest rounded-lg opacity-50"></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Placeholder -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 backdrop-blur-xl">
+<div class="flex flex-col items-center justify-center text-zinc-900 bg-zinc-100 rounded-xl px-3 py-1.5">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[11px] font-medium">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[11px] font-medium">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-[11px] font-medium">Suppliers</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 px-3 py-1.5">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[11px] font-medium">Settings</span>
+</div>
+</footer>
+</div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 z-[60] bg-zinc-900/40 modal-blur flex items-end sm:items-center justify-center p-0 sm:p-6">
+<!-- Modal Content (Slide-up on mobile, center on large) -->
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-[0px_24px_48px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col animate-in slide-in-from-bottom duration-300">
+<!-- Modal Header -->
+<div class="px-8 pt-8 pb-6 text-center">
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full mx-auto mb-6 sm:hidden"></div>
+<h2 class="georgian-text text-2xl font-bold text-on-surface tracking-tight">აირჩიეთ მომწოდებელი</h2>
+<p class="text-on-surface-variant text-sm mt-2 font-medium">შეარჩიეთ პარტნიორი შეკვეთის გასაგრძელებლად</p>
+</div>
+<!-- Suppliers List -->
+<div class="px-6 pb-12 space-y-2">
+<!-- Supplier Item 1 -->
+<button class="w-full flex items-center justify-between p-5 rounded-2xl hover:bg-surface-container-low transition-all active:scale-[0.98] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern organic farm logo with green leaf and minimalist typography on clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj_ov_os6aSmRFPfNNgg5eBuuzLLIz2YreNoUWhV4EYv8IokiwIHETWgUhHCNPVyE3Hjk1ryLI1Jt6nsp3lZZGvnnkv--gMwOcBvtUSFpho_2uAa0zOjw354Y5-233U5zPeC1BBexILppOjZyshSz-jtkYJecuCk52JxU_pawIwVSKfQSBxatBVavP7lFBqHIIwNc8yxhPvyGwi9gNMI39GcBUzP_cvt11nAHxGUpzR730kRmebGNdD6A2mHT2pjIl2H5B8SbtfDI"/>
+</div>
+<div class="text-left">
+<p class="georgian-text font-bold text-on-surface text-lg">შპს აგრო-იმპორტი</p>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">Premium Partner</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Supplier Item 2 -->
+<button class="w-full flex items-center justify-between p-5 rounded-2xl hover:bg-surface-container-low transition-all active:scale-[0.98] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional logo for a fresh produce wholesale company showing stylized fruit shapes in soft earth tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwveR5iYlbp0o99ekrR_yu8uzQQ-3apLeAvUTYeabyXu9NloGk-QjsvxGYvUrnAOk0n_J6tURDfEFrz4xZyi-Lqb5NFI1MOIyo9Z1JTwREQRp7E6BQ7Eygq59hX7MAfy7-8Tax9qKgCU8ACukn9_vLdcIj2NvBjlcX3VCebhi4WdDIUO2PtsJikjLQYYNNZ7aI_PjiysopQgEEGZ1VTU_kE1z9ob2zelyK8bM616BlKSBtDkRY15eE85K4XjmUttaW7ebb5KLqJBs"/>
+</div>
+<div class="text-left">
+<p class="georgian-text font-bold text-on-surface text-lg">მწვანე მეურნეობა</p>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">Sustainable Sourcing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Supplier Item 3 -->
+<button class="w-full flex items-center justify-between p-5 rounded-2xl hover:bg-surface-container-low transition-all active:scale-[0.98] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist blue and white dairy product logo for a wholesale manufacturer featuring a stylized mountain silhouette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhV-Zgan9K-i7xhU5E9-Bkuy67XvVpMG00HKuOhDHapyTpCT5_XHXgcst8xwDAgeFDUJt5bPzumlrtA4iwpCLemC6Bzljfk0wISr39FXhV3HsR_aroKGU0yqp-zHGANgLWtblJguSUqLC4txRUOkUxlbxTkvyT30Y9Q8EKDkI7GLUilKMygr56FJHfmJwGXAfAo-1NGSkeQsvahxQD2xn0jpcU4s9zwCMZcICztu6uLzyogEeQ4uBcuginOwBwT0nrfGwnVdTLt_M"/>
+</div>
+<div class="text-left">
+<p class="georgian-text font-bold text-on-surface text-lg">თოლია</p>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">National Distributor</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Supplier Item 4 -->
+<button class="w-full flex items-center justify-between p-5 rounded-2xl hover:bg-surface-container-low transition-all active:scale-[0.98] group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Eco-friendly food supplier logo with soft sage green color palette and hand-drawn organic shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJB7nClZ5W0GXGSIX8WnkBF-beR6AUyQ8NBKC0DJHxOIOUE36uj6yu2zsrWNW9q_25eKwEoueaTAJ96loUvGA81IKTs3lOvQA_DkR2bDusy9XS-pwk5juQ5j_uj0o_R0y17IYEZEvwmsYnpq9F4vqoPoQRrUIHsoRRzuxSCXvwpU0HRaWLIS53H7_lk6snDq4bG14EcJTXL4_1Ev2OQnhpxBP8pnwMuRx_UiBtgijKZvpo3t72z06EVcJNsHgOkPDcUkSn7ig-PQg"/>
+</div>
+<div class="text-left">
+<p class="georgian-text font-bold text-on-surface text-lg">ეკო-ფუდი</p>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">Certified Organic</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+<!-- Modal Action -->
+<div class="px-8 pb-10">
+<button class="w-full h-14 rounded-full bg-gradient-to-r from-primary to-primary-dim text-on-primary font-bold georgian-text flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+<span>დახურვა</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
