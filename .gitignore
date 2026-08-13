@@ -1,0 +1,8 @@
+# graphify output — generated, rebuild with `/graphify .` or `graphify update .`
+graphify-out/
+
+# Machine-local Claude Code settings. `graphify install --project` writes
+# PreToolUse hooks here with an absolute path to the graphify binary, which
+# differs per machine — run that command locally instead of sharing this file.
+.claude/settings.json
+.claude/settings.local.json

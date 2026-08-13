@@ -1,0 +1,8 @@
+# Files graphify should not map into the knowledge graph.
+# Same syntax as .gitignore.
+
+# graphify's own skill documentation — it would dominate the graph
+.claude/skills/
+
+# graphify's own output
+graphify-out/
